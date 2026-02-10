@@ -1,0 +1,153 @@
+# Make a new directory named EV4
+mkdir ev4
+# Current directory: /home/Ben/ev4
+# Move into the EV4 directory
+cd ev4
+# Current directory: /home/Ben/ev4
+# Make a directory with roll number 18
+mkdir 18
+# Current directory: /home/Ben/ev4/18 (folder created, still in ev4)
+# Enter the roll number directory
+cd 18
+# Current directory: /home/Ben/ev4/18
+# Go back to previous directory
+cd -
+# Current directory: /home/Ben/ev4
+# Toggle back to the other directory
+cd -
+# Current directory: /home/Ben/ev4/18
+# Remain in the same directory
+cd .
+# Current directory: /home/Ben/ev4/18
+# Go up to the parent directory
+cd ..
+# Current directory: /home/Ben/ev4
+# Navigate to home directory
+cd ~
+# Current directory: /home/Ben
+# Navigate to the root directory
+cd /
+# Current directory: /
+# Show detailed file listing (permissions, owner, size, date)
+ls -l
+# Current directory: / (displays contents)
+# Attempt to navigate into 'media' folder
+cd media
+# Current directory: /media 
+# Go back to home directory
+cd
+# Current directory: /home/Ben
+# Display current working directory
+pwd
+# Current directory: /home/Ben
+# Try navigating to 'media' folder here
+cd media
+# Current directory: /home/Ben/media (error occurs)
+# Navigate to /media using absolute path
+cd /media
+# Current directory: /media
+# Display detailed file list
+ls -l
+# Current directory: /media
+# Show all files including hidden files (starting with .)
+ls -al
+# Current directory: /media 
+# Go to specific folder with absolute path
+cd ~/ev4/18
+# Current directory: /home/Ben/ev4/18
+# Create directory named emptydummy
+mkdir emptydummy
+# Current directory: /home/Ben/ev4/18
+# Create directory named dummy
+mkdir dummy
+# Current directory: /home/Ben/ev4/18
+# Enter the dummy directory
+cd dummy
+# Current directory: /home/Ben/ev4/18/dummy
+# Make an empty file named file1
+touch file1
+# Current directory: /home/Ben/ev4/18/dummy
+# Make an empty file named file2
+touch file2
+# Current directory: /home/Ben/ev4/18/dummy
+# View detailed listing of files
+ls -l
+# displays file1 and file2
+# Remove file2 with confirmation (prompts before deleting)
+rm -i file2
+# Current directory: /home/Ben/ev4/18/dummy 
+# Check files again to confirm deletion
+ls -l
+# Current directory: /home/Ben/ev4/18/dummy (only file1 remains)
+# Return to parent directory
+cd ..
+# Current directory: /home/Ben/ev4/18
+# Try removing emptydummy directory (wrong command used)
+rm emptydummy
+# Current directory: /home/Ben/ev4/18 (shows error)
+# Delete the empty directory emptydummy
+rmdir emptydummy
+# Current directory: /home/Ben/ev4/18 (emptydummy removed)
+# Attempt to delete dummy directory (error since it has file1)
+rmdir dummy
+# Current directory: /home/Ben/ev4/18 (error: not empty)
+# Delete dummy directory with all contents recursively
+rm -r dummy
+# Current directory: /home/Ben/ev4/18 (dummy and file1 removed)
+# Make file1.txt - Enter 'My first line' then press CTRL+D
+cat > file1.txt
+# Current directory: /home/Ben/ev4/18 (file1.txt made here)
+# Make file2.txt - Enter 'Hello Second line' then press CTRL+D
+cat > file2.txt
+# Current directory: /home/Ben/ev4/18 (file2.txt made here)
+# Make file3.txt - Enter 'Hello line' then press CTRL+D
+cat > file3.txt
+# Current directory: /home/Ben/ev4/18 (file3.txt made here)
+# Merge file1.txt and file2.txt into file_combined.txt
+cat file1.txt file2.txt > file_combined.txt
+# Current directory: /home/Ben/ev4/18 (file_combined.txt made)
+# Show what's inside file_combined.txt
+cat file_combined.txt
+# Current directory: /home/Ben/ev4/18 (shows merged content)
+# Add file3.txt content to end of file_combined.txt
+cat file3.txt >> file_combined.txt
+# Current directory: /home/Ben/ev4/18 (file_combined.txt now updated)
+# View the complete combined file
+cat file_combined.txt
+# Current directory: /home/Ben/ev4/18 (shows all 3 lines)
+# Find "hello" ignoring case in files beginning with "file"
+grep -i hello file*
+# Current directory: /home/Ben/ev4/18 (displays matching lines)
+# Copy file1.txt to ~/ev4 directory
+cp file1.txt ~/ev4
+# Current directory: /home/Ben/ev4/18 (file1.txt copied to /home/Ben/ev4)
+# Change file_combined.txt name to combined
+mv file_combined.txt combined
+# Current directory: /home/Ben/ev4/18 (renamed to combined)
+# Add execute permission for owner on combined file
+chmod u+x combined
+# Current directory: /home/Ben/ev4/18 (permission updated)
+# Take away read permission from group on combined file
+chmod g-r combined
+# Current directory: /home/Ben/ev4/18 (permission updated)
+# Set full permissions (rwxrwxrwx) for everyone
+chmod 777 combined
+# Current directory: /home/Ben/ev4/18 (permissions: rwxrwxrwx)
+# Add a new user called alice
+sudo useradd alice
+# Current directory: /home/Ben/ev4/18 (alice user added)
+# Assign password to alice user
+sudo passwd alice
+# Current directory: /home/Ben/ev4/18 (alice password set)
+# Remove alice user
+sudo userdel alice
+# Current directory: /home/Ben/ev4/18 (alice user removed)
+# Message another user in real-time - Type text then press CTRL+D
+write alice
+# Current directory: /home/Ben/ev4/18 (message delivered to alice's terminal)
+# Allow messages from other users
+mesg y
+# Current directory: /home/Ben/ev4/18 (messages enabled)
+# Block messages from other users
+mesg n
+# Current directory: /home/Ben/ev4/18 (messages disabled)
